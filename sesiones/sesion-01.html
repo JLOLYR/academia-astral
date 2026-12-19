@@ -4754,9 +4754,13 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
         x.save(); x.strokeStyle = '#E7C98B'; x.lineWidth = 2; x.beginPath(); INDICE.slice(0, n).forEach(([a, v], i) => { i ? x.lineTo(X(a), Y(v)) : x.moveTo(X(a), Y(v)); }); x.stroke(); x.restore();
         const EV = [[1817, 'cólera'], [1881, 'cólera'], [1889, 'gripe rusa'], [1918, 'gripe española'], [1957, 'gripe asiática'], [1968, 'gripe de Hong Kong'], [1981, 'sida'], [2009, 'H1N1'], [2020, 'COVID-19']];
         EV.forEach(([a, s], i) => { const kk = clamp((bt - 5200 - i * 300) / 500); if (kk <= 0) return; const p = INDICE.reduce((b, q) => Math.abs(q[0] - a) < Math.abs(b[0] - a) ? q : b), px = X(a), py = Y(p[1]); x.save(); x.globalAlpha = kk; x.strokeStyle = a === 2020 ? '#E8735A' : 'rgba(232,115,90,.55)'; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(px, py); x.lineTo(px, y0 - 6 + (i % 3) * 20); x.stroke(); x.restore(); glowAt(x, px, py, a === 2020 ? 18 : 10, 'rgba(232,115,90,.95)', kk); txt(x, `${s} ${a}`, px, y0 - 14 + (i % 3) * 20, { s: Math.min(12, W / 110), w: 600, c: a === 2020 ? '#FFB49C' : '#F2A08A', a: kk }); });
-        const kk = clamp((bt - 8500) / 900);
-        txt(x, 'En 2011 escribió que podría haber una nueva pandemia hacia 2020-2021,', W / 2, H * .82, { s: Math.min(18, W / 64), a: kk });
-        txt(x, 'cuando el índice tocaba su punto más bajo del siglo. También advirtió que podía expresarse como crisis internacionales o desastres.', W / 2, H * .82 + 26, { s: Math.min(15, W / 80), c: LIGHT, a: kk });
+        const EV2 = [[1816, 1816, 'año sin verano'], [1845, 1845, 'hambruna irlandesa'], [1942, '1939-45', 'Segunda Guerra Mundial'], [1982, 1982, 'crisis de la deuda']];
+        EV2.forEach(([a, lab, s], i) => { const kk = clamp((bt - 6400 - i * 350) / 500); if (kk <= 0) return; const p = INDICE.reduce((b, q) => Math.abs(q[0] - a) < Math.abs(b[0] - a) ? q : b), px = X(a), py = Y(p[1]), ly = y1 + 40 + (i % 2) * 18; x.save(); x.globalAlpha = kk; x.strokeStyle = 'rgba(169,184,245,.6)'; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(px, py); x.lineTo(px, ly - 12); x.stroke(); x.restore(); glowAt(x, px, py, a === 1942 ? 18 : 11, 'rgba(169,184,245,.95)', kk); txt(x, `${s} ${lab}`, px, ly, { s: Math.min(12, W / 110), w: 600, c: '#B9C6FA', a: kk }); });
+        const lg = clamp((bt - 6000) / 600); x.save(); x.globalAlpha = lg; x.fillStyle = '#F2A08A'; x.beginPath(); x.arc(W * .84, y1 - 34, 5, 0, 6.2832); x.fill(); x.fillStyle = '#B9C6FA'; x.beginPath(); x.arc(W * .84, y1 - 14, 5, 0, 6.2832); x.fill(); x.restore();
+        txt(x, 'Pandemias', W * .84 + 10, y1 - 34, { s: 12, c: '#F2A08A', al: 'left', a: lg }); txt(x, 'Guerras y catástrofes', W * .84 + 10, y1 - 14, { s: 12, c: '#B9C6FA', al: 'left', a: lg });
+        const kk = clamp((bt - 8800) / 900);
+        txt(x, 'En 2011 escribió que podría haber una nueva pandemia hacia 2020-2021,', W / 2, H * .845, { s: Math.min(18, W / 64), a: kk });
+        txt(x, 'cuando el índice tocaba su punto más bajo del siglo. También advirtió que podía expresarse como crisis internacionales o desastres.', W / 2, H * .845 + 26, { s: Math.min(15, W / 80), c: LIGHT, a: kk });
         return;
       }
       if (k === 3) {
