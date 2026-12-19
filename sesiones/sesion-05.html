@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<script src="../config.js"></script>
+<head><script src="../config.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sesión 5 · Dignidades y dispositores</title>
@@ -323,6 +322,20 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 #aulaEncBody .sh-row{grid-template-columns:minmax(0,1fr) 54px;grid-template-areas:"lab num" "tr tr";gap:6px 10px}
 #aulaEncBody .sh-lab{grid-area:lab;font-size:15px}#aulaEncBody .sh-tr{grid-area:tr;height:12px}#aulaEncBody .sh-num{grid-area:num;font-size:15px}
 @media(max-width:700px){.sh-two{grid-template-columns:minmax(0,1fr)}.sh-sn{display:none}}
+
+/* Menú plegable del estudiante en el celular */
+#aulaBar.ab-plegada{top:10px;right:10px;flex-direction:column;align-items:flex-end;gap:6px}
+.ab-tog{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 12px;font-size:12px;opacity:.92}
+.ab-tog i{width:8px;height:8px;border-radius:50%;background:#8A93B5}
+.ab-tog i.live{background:#7FD49A}
+.ab-tog.gold i{background:#0B1530}
+.ab-menu{display:none;flex-direction:column;align-items:stretch;gap:6px;padding:8px;min-width:210px;max-width:calc(100vw - 20px);border-radius:16px;background:rgba(11,21,48,.96);border:1px solid rgba(201,160,99,.35);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.ab-menu.on{display:flex}
+.ab-menu .ab-pill{justify-content:flex-start;background:transparent;border:0;padding:4px 6px 6px;font-size:12px}
+.ab-menu .ab-btn{text-align:left;width:100%}
+#aulaMas.mini{font-size:0;padding:0;width:34px;height:34px;min-height:34px;border-radius:50%}
+#aulaMas.mini::before{content:'▾';font-size:17px;line-height:32px}
+.ab-btn.ab-ix{display:inline-flex;align-items:center;text-decoration:none}
 
 /* Dinámicas en vivo */
 #aulaFull{position:fixed;inset:0;z-index:72;display:none;align-items:center;justify-content:center;padding:16px;background:radial-gradient(900px 700px at 50% 30%,#16244F,#050A18 75%);font-family:Montserrat,sans-serif;color:#F7F0D3}
@@ -3455,7 +3468,32 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
       const b = el('button', 'ab-btn', '📖 Bitácora'); b.type = 'button'; b.onclick = abrirBitacora; bar.appendChild(b);
     }
     if (A.conn && A.conn.tipo === 'local' && A.modo !== 'solo') bar.appendChild(el('span', 'ab-mini', 'modo local'));
+    if (window.AULA_INDICE && A.modo !== 'panel') { const ix = el('a', 'ab-btn ab-ix', '← Todas las sesiones'); ix.href = window.AULA_INDICE; bar.appendChild(ix); }
+    plegarBarra(bar);
     if (A.updLectura) setTimeout(A.updLectura, 400);
+  }
+  /* En el celular, los botones del estudiante se pliegan en un menú pequeño para no tapar la imagen. */
+  function plegarBarra(bar) {
+    if (!(A.modo === 'est' || A.modo === 'solo')) return;
+    const mq = matchMedia('(max-width: 760px)');
+    if (!A.plegInit) {
+      A.plegInit = true;
+      try { mq.addEventListener('change', () => { A.barAbierta = false; pintarBarra(); }); } catch (e) { }
+      document.addEventListener('click', ev => { if (A.barAbierta && !ev.target.closest('#aulaBar')) { A.barAbierta = false; pintarBarra(); } });
+    }
+    if (!mq.matches) { bar.classList.remove('ab-plegada'); return; }
+    const items = [...bar.children]; if (!items.length) return;
+    const pill = items.find(x => x.classList.contains('ab-pill'));
+    const alerta = items.some(x => x.classList.contains('gold') || x.classList.contains('warn'));
+    const caja = el('div', 'ab-menu' + (A.barAbierta ? ' on' : ''));
+    items.forEach(x => caja.appendChild(x));
+    const t = el('button', 'ab-btn ab-tog' + (alerta && !A.barAbierta ? ' gold' : ''));
+    t.type = 'button'; t.setAttribute('aria-expanded', A.barAbierta ? 'true' : 'false'); t.setAttribute('aria-label', 'Menú de la clase');
+    t.appendChild(el('i', pill && pill.classList.contains('live') ? 'live' : ''));
+    t.appendChild(document.createTextNode(A.barAbierta ? 'Cerrar' : 'Menú'));
+    t.onclick = ev => { ev.stopPropagation(); A.barAbierta = !A.barAbierta; pintarBarra(); };
+    caja.addEventListener('click', ev => { if (ev.target.closest('button')) { A.barAbierta = false; setTimeout(pintarBarra, 0); } });
+    bar.textContent = ''; bar.classList.add('ab-plegada'); bar.appendChild(t); bar.appendChild(caja);
   }
   function botonesMision(bar) {
     for (const id of ['m1', 'm2']) {
@@ -3783,7 +3821,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
       const visible = panel && !panel.classList.contains('hidden') && pb.scrollHeight > pb.clientHeight + 12 && pb.scrollTop + pb.clientHeight < pb.scrollHeight - 12;
       if (!visible) { ind.classList.remove('on'); pb.classList.remove('aula-fade'); return; }
       const r = pb.getBoundingClientRect();
-      ind.style.left = (r.left + r.width / 2) + 'px'; ind.style.top = (r.bottom - 44) + 'px';
+      const chico = innerWidth <= 600; ind.classList.toggle('mini', chico); ind.style.left = (chico ? r.right - 26 : r.left + r.width / 2) + 'px'; ind.style.top = (r.bottom - (chico ? 40 : 44)) + 'px';
       ind.classList.add('on'); pb.classList.add('aula-fade');
     };
     pb.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
