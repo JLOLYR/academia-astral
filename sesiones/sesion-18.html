@@ -3529,6 +3529,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
       const b = el('button', 'ab-btn', '📖 Bitácora'); b.type = 'button'; b.onclick = abrirBitacora; bar.appendChild(b);
     }
     if (A.conn && A.conn.tipo === 'local' && A.modo !== 'solo') bar.appendChild(el('span', 'ab-mini', 'modo local'));
+    if (A.modo === 'est' || A.modo === 'solo') for (const [tx, id] of [['▶ Ver la apertura', 'intro18'], ['▶ Ver el estudio de caso', 'caso20']]) { const b = el('button', 'ab-btn', tx); b.type = 'button'; b.onclick = () => verIntro(id); bar.appendChild(b); }
     if (window.AULA_INDICE && A.modo !== 'panel') { const ix = el('a', 'ab-btn ab-ix', '← Todas las sesiones'); ix.href = window.AULA_INDICE; bar.appendChild(ix); }
     plegarBarra(bar);
     if (A.updLectura) setTimeout(A.updLectura, 400);

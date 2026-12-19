@@ -3474,6 +3474,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
       const b = el('button', 'ab-btn', '📖 Bitácora'); b.type = 'button'; b.onclick = abrirBitacora; bar.appendChild(b);
     }
     if (A.conn && A.conn.tipo === 'local' && A.modo !== 'solo') bar.appendChild(el('span', 'ab-mini', 'modo local'));
+    if (A.modo === 'est' || A.modo === 'solo') for (const [tx, id] of [['▶ Ver la apertura', 'intro28'], ['▶ Ver el estudio de caso', 'caso30']]) { const b = el('button', 'ab-btn', tx); b.type = 'button'; b.onclick = () => verIntro(id); bar.appendChild(b); }
     if (window.AULA_INDICE && A.modo !== 'panel') { const ix = el('a', 'ab-btn ab-ix', '← Todas las sesiones'); ix.href = window.AULA_INDICE; bar.appendChild(ix); }
     plegarBarra(bar);
     if (A.updLectura) setTimeout(A.updLectura, 400);
@@ -4569,7 +4570,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
       if (k === 0) {
         txt(x, 'Las vidas que leímos', W / 2, H * .085, { s: Math.min(34, W / 30), w: 600, c: CREAM });
         txt(x, 'Todas las lecturas se hicieron después de los hechos', W / 2, H * .085 + 34, { s: 13, c: '#8A93B5' });
-        const all = VIDAS.flatMap(v => v[1]), n = all.length, cols = 10, pw = Math.min(W * .075, H * .15), ph = pw * 1.3, gx = (W - cols * (pw + 10)) / 2;
+        const all = VIDAS.flatMap(v => v[1]), n = all.length, cols = W < 700 ? 5 : 10, pw = Math.min(W < 700 ? W * .15 : W * .075, H * .15), ph = pw * 1.3, gx = (W - cols * (pw + 10)) / 2;
         all.forEach(([key, nm], i) => { const r = Math.floor(i / cols), c0 = i % cols, ap = clamp((bt - i * 90) / 500); retrato(x, key, gx + c0 * (pw + 10), H * .2 + r * (ph + 20), pw, ph, ap, '', ''); });
         return;
       }
