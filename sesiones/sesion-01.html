@@ -3251,7 +3251,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
       const b = el('button', 'ab-btn', '📖 Bitácora'); b.type = 'button'; b.onclick = abrirBitacora; bar.appendChild(b);
     }
     if (A.conn && A.conn.tipo === 'local' && A.modo !== 'solo') bar.appendChild(el('span', 'ab-mini', 'modo local'));
-    if (A.modo === 'est' || A.modo === 'solo') for (const [tx, id] of [['▶ Ver la introducción', 'intro'], ['▶ Caso 1 · Kennedy', 'caso1'], ['▶ Caso 2 · Las pestes', 'caso2'], ['▶ Caso 3 · Saturno, Neptuno y Rusia', 'caso3']]) { const b = el('button', 'ab-btn', tx); b.type = 'button'; b.onclick = () => verIntro(id); bar.appendChild(b); }
+    if (A.modo === 'est' || A.modo === 'solo') for (const [tx, id] of [['▶ Ver la introducción', 'intro'], ['▶ Caso 1 · Kennedy', 'caso1'], ['▶ Caso 2 · Las pestes', 'caso2'], ['▶ Caso 3 · Saturno, Neptuno y Rusia', 'caso3'], ['▶ Caso 4 · El Efecto Júpiter', 'caso4']]) { const b = el('button', 'ab-btn', tx); b.type = 'button'; b.onclick = () => verIntro(id); bar.appendChild(b); }
     if (window.AULA_INDICE && A.modo !== 'panel') { const ix = el('a', 'ab-btn ab-ix', '← Todas las sesiones'); ix.href = window.AULA_INDICE; bar.appendChild(ix); }
     plegarBarra(bar);
     if (A.updLectura) setTimeout(A.updLectura, 400);
@@ -3659,7 +3659,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
   }
 
   let showT = 0;
-  function pintarShowSuave() { const now = Date.now(); if (now - showT < 500) return; showT = now; if (A.show && A.show.tipo === 'act' && ['apertura', 'pausa', 'adelanto', 'hoy', 'intro', 'caso1', 'caso2'].includes(A.show.id) && A.showKey === showKey()) return; const ae = document.activeElement; if (ae && ae.closest && ae.closest('#aulaShow') && A.show.tipo === 'stats') return; pintarShow(); }
+  function pintarShowSuave() { const now = Date.now(); if (now - showT < 500) return; showT = now; if (A.show && A.show.tipo === 'act' && ['apertura', 'pausa', 'adelanto', 'hoy', 'intro', 'caso1', 'caso2', 'caso3', 'caso4'].includes(A.show.id) && A.showKey === showKey()) return; const ae = document.activeElement; if (ae && ae.closest && ae.closest('#aulaShow') && A.show.tipo === 'stats') return; pintarShow(); }
 
   /* ═════════ Guion de la sesión y dinámicas en vivo ═════════
      El proyector publica la actividad en curso (show.tipo = 'act'); cada celular responde en su
@@ -3691,6 +3691,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
     { id: 'caso1', acto: 'casos', paso: 16, min: 90, tipo: 'cine', t: 'Caso: John F. Kennedy', sub: 'Sus tránsitos el 22 de noviembre de 1963.' },
     { id: 'caso2', acto: 'casos', paso: 16, min: 96, tipo: 'cine', t: 'Caso: los planetas de las pestes', sub: '2020, Barbault y las pandemias de la historia.' },
     { id: 'caso3', acto: 'casos', paso: 16, min: 102, tipo: 'cine', t: 'Caso: Saturno, Neptuno y Rusia', sub: 'Un ciclo de 36 años, de 1846 a 2026.' },
+    { id: 'caso4', acto: 'casos', paso: 16, min: 106, tipo: 'cine', t: 'Caso: el Efecto Júpiter', sub: 'Opcional si va atrasado. Júpiter y la casa X en 15 presidentes.' },
     { id: 'desafio', acto: 'cierre', paso: 16, min: 108, tipo: 'desafio', t: 'Desafío de 3 minutos' },
     { id: 'hoy', acto: 'cierre', paso: 16, min: 111, tipo: 'hoy', t: 'El cielo de hoy sobre su carta', sub: 'Opcional si va atrasado.' },
     { id: 'ticket', acto: 'cierre', paso: 16, min: 113, tipo: 'ticket', t: 'Ticket de salida' },
@@ -4361,7 +4362,8 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
     intro: { titulo: 'Introducción', escenas: ['La necesidad de predecir', 'El símbolo y la carta', 'Los cuatro niveles'] },
     caso1: { titulo: 'Estudio de caso · un famoso', escenas: ['John F. Kennedy'] },
     caso2: { titulo: 'Estudio de caso · un evento', escenas: ['Los planetas de las pestes'] },
-    caso3: { titulo: 'Estudio de caso · un ciclo', escenas: ['Saturno, Neptuno y Rusia'] }
+    caso3: { titulo: 'Estudio de caso · un ciclo', escenas: ['Saturno, Neptuno y Rusia'] },
+    caso4: { titulo: 'Estudio de caso · un patrón', escenas: ['El Efecto Júpiter'] }
   };
   const IMG = window.INTRO_IMG || {}; // imágenes de dominio público incrustadas en la compilación (opcionales)
   const imgCache = {};
@@ -4900,6 +4902,123 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
     };
   }
 
+  /* ── Estudio de caso 4: el Efecto Júpiter en presidentes ── */
+  const JUP = {
+    amlo: { n: 'Andrés Manuel López Obrador', b: 'Macuspana, México · 13/11/1953, 02:00', nat: [1953, 11, 13, 2, 0, 6, 17.77, -92.6], ev: [2018, 7, 1, 0, 0, 5], evt: 'Elección · 1/7/2018' },
+    afernandez: { n: 'Alberto Fernández', b: 'Buenos Aires · 2/4/1959, 04:30', nat: [1959, 4, 2, 4, 30, 3, -34.6, -58.45], ev: [2019, 10, 27, 16, 5, 3], evt: 'Elección · 27/10/2019' },
+    uribe: { n: 'Álvaro Uribe', b: 'Medellín · 4/7/1952, 14:34', nat: [1952, 7, 4, 14, 34, 5, 6.25, -75.58], ev: [2002, 5, 26, 10, 20, 5], evt: 'Elección · 26/5/2002' },
+    bachelet: { n: 'Michelle Bachelet', b: 'Santiago · 29/9/1951, 00:30', nat: [1951, 9, 29, 0, 30, 4, -33.45, -70.67] },
+    boric: { n: 'Gabriel Boric', b: 'Punta Arenas · 11/2/1986, 12:29', nat: [1986, 2, 11, 12, 29, 3, -53.15, -70.92], ev: [2021, 12, 19, 9, 37, 4], evt: 'Elección · 19/12/2021' },
+    bukele: { n: 'Nayib Bukele', b: 'San Salvador · 24/7/1981, 02:15', nat: [1981, 7, 24, 2, 15, 6, 13.7, -89.2], ev: [2019, 2, 3, 11, 6, 6], evt: 'Elección · 3/2/2019' },
+    cfk: { n: 'Cristina Fernández', b: 'La Plata · 19/2/1953, 12:15', nat: [1953, 2, 19, 12, 15, 3, -34.92, -57.95], ev: [2011, 10, 23, 10, 31, 3], evt: 'Elección · 23/10/2011' },
+    rousseff: { n: 'Dilma Rousseff', b: 'Belo Horizonte · 14/12/1947, 02:00', nat: [1947, 12, 14, 2, 0, 3, -19.92, -43.93], ev: [2014, 10, 5, 11, 2, 3], evt: 'Elección · 5/10/2014' },
+    evo: { n: 'Evo Morales', b: 'Oruro · 26/10/1959, 11:00', nat: [1959, 10, 26, 11, 0, 4, -17.98, -67.15], ev: [2006, 1, 22, 9, 40, 4], evt: 'Asunción · 22/1/2006' },
+    fujimori: { n: 'Alberto Fujimori', b: 'Lima · 28/7/1938, 01:20', nat: [1938, 7, 28, 1, 20, 5, -12.05, -77.05] },
+    lula: { n: 'Luiz Inácio Lula da Silva', b: 'Pernambuco · 27/10/1945, 08:00', nat: [1945, 10, 27, 8, 0, 3, -8.52, -35.38] },
+    milei: { n: 'Javier Milei', b: 'Buenos Aires · 22/10/1970, 23:50', nat: [1970, 10, 22, 23, 50, 3, -34.6, -58.45], ev: [2023, 11, 19, 9, 44, 3], evt: 'Elección · 19/11/2023' },
+    petro: { n: 'Gustavo Petro', b: 'Villeta, Colombia · 19/4/1960, 08:00', nat: [1960, 4, 19, 8, 0, 5, 5.02, -74.47], ev: [2022, 6, 19, 10, 27, 5], evt: 'Elección · 19/6/2022' },
+    pinera: { n: 'Sebastián Piñera', b: 'Santiago · 1/12/1949, 05:30', nat: [1949, 12, 1, 5, 30, 4, -33.45, -70.67], ev: [2009, 12, 17, 0, 0, 3], evt: 'Campaña · 17/12/2009' },
+    trump: { n: 'Donald Trump', b: 'Nueva York · 14/6/1946, 10:54', nat: [1946, 6, 14, 10, 54, 4, 40.71, -74.0], ev: [2016, 11, 8, 16, 0, 5], evt: 'Elección · 8/11/2016' },
+    trump24: { n: 'Donald Trump', b: 'Nueva York · 14/6/1946, 10:54', nat: [1946, 6, 14, 10, 54, 4, 40.71, -74.0], ev: [2024, 11, 5, 9, 13, 5], evt: 'Elección · 5/11/2024', img: 'trump' }
+  };
+  const jupCarta = (() => { const m = {}; return (id, cual) => { const key = id + cual; if (!m[key]) { const d = JUP[id], a = cual === 'nat' ? d.nat : d.ev; m[key] = C.chart(Date.UTC(a[0], a[1] - 1, a[2], a[3] + a[5], a[4]), d.nat[6], d.nat[7]); } return m[key]; }; })();
+  function miniJup(x, cx, cy, R, id, opt = {}, a = 1) {
+    const nat = jupCarta(id, 'nat'), tr = opt.tr ? jupCarta(id, 'ev') : null, asc = nat.asc;
+    const P = (r, lon) => { const g = Math.PI - (lon - asc) * Math.PI / 180; return [cx + r * Math.cos(g), cy + r * Math.sin(g)]; };
+    x.save(); x.globalAlpha = a;
+    x.fillStyle = 'rgba(11,21,48,.7)'; x.beginPath(); x.arc(cx, cy, R, 0, 6.2832); x.fill();
+    const a0 = nat.cusps[10], span = ((nat.cusps[11] - a0) + 360) % 360; x.fillStyle = 'rgba(201,160,99,.22)'; x.beginPath(); for (let k = 0; k <= 16; k++) { const [px, py] = P(R * .84, a0 + span * k / 16); k ? x.lineTo(px, py) : x.moveTo(px, py); } for (let k = 16; k >= 0; k--) { const [px, py] = P(R * .22, a0 + span * k / 16); x.lineTo(px, py); } x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(201,160,99,.75)'; x.lineWidth = 1.2; [R, R * .84, R * .22].forEach(r => { x.beginPath(); x.arc(cx, cy, r, 0, 6.2832); x.stroke(); });
+    for (let h = 1; h <= 12; h++) { const ej = h === 1 || h === 4 || h === 7 || h === 10; x.strokeStyle = ej ? GOLD : 'rgba(138,147,181,.35)'; x.lineWidth = ej ? 1.6 : .7; const [p1, q1] = P(R * .84, nat.cusps[h]), [p2, q2] = P(R * .22, nat.cusps[h]); x.beginPath(); x.moveTo(p1, q1); x.lineTo(p2, q2); x.stroke(); }
+    const mid = a0 + span / 2, [hx, hy] = P(R * .38, mid); txt(x, 'X', hx, hy, { s: Math.max(10, R * .13), w: 700, c: LIGHT });
+    txt(x, 'MC', ...P(R * 1.13, nat.mc), { s: Math.max(10, R * .12), w: 700, c: GOLD }); txt(x, 'AC', ...P(R * 1.13, asc), { s: Math.max(10, R * .12), w: 700, c: GOLD });
+    (opt.marcas || []).forEach(([lon, lab, col]) => { const [mx, my] = P(R * .56, lon); x.fillStyle = col; x.beginPath(); x.arc(mx, my, R * .055, 0, 6.2832); x.fill(); txt(x, lab, mx, my - R * .13, { s: Math.max(10, R * .12), w: 600, c: col }); });
+    const nj = nat.planets.Jupiter.lon, [jx, jy] = P(R * .68, nj);
+    glowAt(x, jx, jy, R * .2, 'rgba(255,214,120,.9)', .9); txt(x, GL.Jupiter, jx, jy + 1, { s: Math.max(13, R * .24), w: 700, c: '#FFE7B0' });
+    if (tr) { const tj = tr.planets.Jupiter.lon, [tx, ty] = P(R * 1.0, tj); x.strokeStyle = 'rgba(155,224,216,.8)'; x.lineWidth = 1.4; const [ix, iy] = P(R * .84, tj); x.beginPath(); x.moveTo(ix, iy); x.lineTo(tx, ty); x.stroke(); glowAt(x, tx, ty, R * .2, 'rgba(155,224,216,.95)', 1); x.fillStyle = 'rgba(8,30,40,.95)'; x.strokeStyle = '#9BE0D8'; x.lineWidth = 2; x.beginPath(); x.arc(tx, ty, Math.max(10, R * .15), 0, 6.2832); x.fill(); x.stroke(); txt(x, GL.Jupiter, tx, ty + 1, { s: Math.max(13, R * .21), w: 700, c: '#9BE0D8' }); }
+    x.restore();
+  }
+  function tarjetasJup(x, W, H, bt, L, cols, y0, ch) {
+    const gx = W * .018, cw = (W * .92 - gx * (cols - 1)) / cols, gy = H * .03;
+    L.forEach((it, i) => { const ap = ez(clamp((bt - i * 380) / 650)); if (ap <= 0) return; const d = JUP[it.id], col = i % cols, row = Math.floor(i / cols), X0 = W * .04 + col * (cw + gx), Y0 = y0 + row * (ch + gy);
+      x.save(); x.globalAlpha = ap; x.fillStyle = 'rgba(11,21,48,.55)'; x.strokeStyle = it.debil ? 'rgba(138,147,181,.4)' : 'rgba(201,160,99,.45)'; x.lineWidth = 1; x.fillRect(X0, Y0, cw, ch); x.strokeRect(X0, Y0, cw, ch); x.restore();
+      const fs = Math.min(17, cw / 15, ch / 17);
+      txt(x, d.n, X0 + cw / 2, Y0 + fs * 1.2, { s: fs, w: 700, c: CREAM, a: ap });
+      txt(x, it.tr ? d.evt : d.b, X0 + cw / 2, Y0 + fs * 2.4, { s: fs * .72, c: it.tr ? '#9BE0D8' : LIGHT, a: ap });
+      const R = Math.min(cw * .36, (ch - fs * 6.4) / 2.5), cy = Y0 + fs * 3.3 + R * 1.2;
+      miniJup(x, X0 + cw / 2, cy, R, it.id, it, ap);
+      const pk = d.img || it.id, pw = Math.min(cw * .2, R * .95); if (img(pk) && pw > 30) retrato(x, pk, X0 + 8, Y0 + fs * 3, pw, pw * 1.25, ap, null);
+      const ly = Math.min(Y0 + ch - fs * 1.9, cy + R * 1.2 + fs * 1.6); (Array.isArray(it.t) ? it.t : [it.t]).forEach((l, j) => txt(x, l, X0 + cw / 2, ly + j * fs * 1.05, { s: fs * .78, w: 500, c: it.debil ? '#8A93B5' : '#E7D9B8', a: ap }));
+    });
+  }
+  function caso4(k) {
+    return (x, W, H, t, bt) => {
+      fondo(x, W, H); estrellas2(x, W, H, 40, t, 404 + k, .25);
+      if (k === 0) {
+        panelTexto(x, W, H, 'El Efecto Júpiter', 'Un patrón en cartas de presidentes latinoamericanos y de EE. UU.', ['Júpiter: la expansión, la confianza y el reconocimiento.', 'La casa X: la misión y el éxito; su cúspide es el Medio Cielo.', '', 'El patrón: en las cartas de quienes llegaron a la presidencia,', 'Júpiter se relaciona con la casa X, en la carta natal', 'o en los tránsitos del día de la elección.', '', 'Michel Gauquelin describió algo parecido en los años 60:', 'Júpiter destacado en cartas de políticos y actores.', 'Sus resultados todavía se discuten.']);
+        const cx = W * .72, cy = H * .5, R = Math.min(W * .17, H * .27);
+        miniJup(x, cx, cy, R, 'boric', { tr: true }, ez(clamp(bt / 900)));
+        const a2 = clamp((bt - 1200) / 800);
+        txt(x, 'Gabriel Boric · 19 de diciembre de 2021', cx, cy + R * 1.3 + 10, { s: 16, w: 600, c: CREAM, a: a2 });
+        txt(x, 'Afuera, en verde agua: Júpiter el día de la elección, en su casa X y sobre su Júpiter natal.', cx, cy + R * 1.3 + 34, { s: 13, c: '#9BE0D8', a: a2 });
+        if (img('boric')) { const pw = Math.min(W * .08, H * .16); retrato(x, 'boric', cx + R * 1.25, cy - R, pw, pw * 1.25, a2, null); }
+        return;
+      }
+      if (k === 1) {
+        txt(x, 'Júpiter natal en la casa X o junto al Medio Cielo', W / 2, H * .08, { s: Math.min(32, W / 34), w: 600 });
+        txt(x, 'Cartas natales: en dorado, Júpiter; sombreada, la casa X', W / 2, H * .08 + 34, { s: Math.min(16, W / 80), c: LIGHT });
+        tarjetasJup(x, W, H, bt, [
+          { id: 'amlo', t: '♃ en la casa X, a 5° del Medio Cielo' },
+          { id: 'bachelet', t: '♃ en la casa X, a 5° del Medio Cielo' },
+          { id: 'fujimori', t: '♃ en la casa X, a 9° del Medio Cielo' },
+          { id: 'lula', t: '♃ en la casa X' },
+          { id: 'afernandez', t: ['♃ a 4° del Medio Cielo,', 'regente de su casa X'] }
+        ], 5, H * .2, H * .5);
+        return;
+      }
+      if (k === 2) {
+        txt(x, 'Júpiter recorre la casa X el día de la elección', W / 2, H * .08, { s: Math.min(32, W / 34), w: 600 });
+        txt(x, 'En verde agua, Júpiter en tránsito; en dorado, Júpiter natal', W / 2, H * .08 + 34, { s: Math.min(16, W / 80), c: LIGHT });
+        tarjetasJup(x, W, H, bt, [
+          { id: 'boric', tr: true, t: '♃ en su casa X, sobre su ♃ natal' },
+          { id: 'afernandez', tr: true, t: '♃ en su casa X, la que él mismo rige' },
+          { id: 'milei', tr: true, t: '♃ en su casa X' },
+          { id: 'rousseff', tr: true, t: '♃ en su casa X, en trígono a su Sol' },
+          { id: 'evo', tr: true, t: '♃ en su casa X' },
+          { id: 'trump24', tr: true, t: '♃ en su casa X, sobre su Sol', marcas: [[jupCarta('trump24', 'nat').planets.Sun.lon, GL.Sun, PCOLC.Sun]] }
+        ], 3, H * .165, H * .355);
+        return;
+      }
+      if (k === 3) {
+        txt(x, 'Otros contactos de Júpiter', W / 2, H * .08, { s: Math.min(32, W / 34), w: 600 });
+        txt(x, 'Júpiter toca un ángulo, el Sol o el regente de la casa X, o vuelve a su posición natal', W / 2, H * .08 + 34, { s: Math.min(16, W / 80), c: LIGHT });
+        const nU = jupCarta('uribe', 'nat'), nT = jupCarta('trump', 'nat');
+        tarjetasJup(x, W, H, bt, [
+          { id: 'uribe', tr: true, t: '♃ sobre su Sol, regente de la casa X', marcas: [[nU.planets.Sun.lon, GL.Sun, PCOLC.Sun]] },
+          { id: 'bukele', tr: true, t: ['♃, regente de su casa X,', 'sobre el Descendente'] },
+          { id: 'cfk', tr: true, t: ['♃ llega a su Ascendente,', 'donde está su ♃ natal'] },
+          { id: 'pinera', tr: true, t: ['♃ sobre el Fondo del Cielo,', 'frente al Medio Cielo'] },
+          { id: 'trump', tr: true, t: ['♃ vuelve a su posición natal:', 'retorno de Júpiter'] },
+          { id: 'petro', tr: true, debil: true, t: ['♃ en la casa XI, en sextil al AC:', 'sin contacto claro con la casa X'] }
+        ], 3, H * .165, H * .355);
+        void nT; return;
+      }
+      if (k === 4) {
+        txt(x, 'El recuento', W / 2, H * .1, { s: Math.min(36, W / 30), w: 600 });
+        txt(x, '15 presidentes, 13 fechas de elección o asunción', W / 2, H * .1 + 38, { s: Math.min(17, W / 76), c: LIGHT });
+        const F = [['Júpiter en tránsito por la casa X', 6, 13, 'Por azar se esperaría cerca de 1 de 13: Júpiter pasa un año en cada casa.'], ['Júpiter natal en la casa X o junto al MC', 5, 15, 'Por azar se esperarían 1 o 2 de 15.'], ['Otro contacto destacado de Júpiter en tránsito', 5, 13, 'Esta categoría es más amplia: cuenta más cosas como acierto.'], ['Sin contacto claro en tránsito', 2, 13, 'Gustavo Petro, y López Obrador, que tiene Júpiter natal junto al Medio Cielo.']];
+        const X0 = W * .1, BW = W * .5, y0 = H * .3;
+        F.forEach(([lab, v, n, nota], i) => { const ap = clamp((bt - i * 700) / 600), y = y0 + i * H * .145, g = ez(clamp((bt - i * 700 - 200) / 1200));
+          txt(x, lab, X0, y, { s: Math.min(20, W / 64), w: 600, al: 'left', a: ap });
+          x.save(); x.globalAlpha = ap; x.fillStyle = 'rgba(138,147,181,.18)'; x.fillRect(X0, y + 18, BW, 16); x.fillStyle = i === 3 ? '#8A93B5' : i === 0 ? '#9BE0D8' : GOLD; x.fillRect(X0, y + 18, BW * v / n * g, 16); x.restore();
+          txt(x, `${v} de ${n}`, X0 + BW + 20, y + 26, { s: Math.min(22, W / 58), w: 700, c: '#FFE7B0', al: 'left', a: ap });
+          txt(x, nota, X0, y + 54, { s: Math.min(14, W / 92), c: '#8A93B5', al: 'left', a: ap }); });
+        return;
+      }
+      txt(x, 'Una lectura hecha después de los hechos', W / 2, H * .14, { s: Math.min(34, W / 32), w: 600 });
+      ['Júpiter no elige presidentes: marca un período de visibilidad y crecimiento.', 'La muestra fue elegida, no sorteada. Para confirmar el patrón habría que revisar', 'a todos los candidatos de muchas elecciones, también a los que perdieron.', 'Las casas dependen de la hora de nacimiento: con otra hora, la casa X cambia.', '', 'Para usted: ¿dónde está Júpiter en su carta, y qué casa recorre hoy?'].forEach((l, i) => txt(x, l, W / 2, H * .3 + i * H * .075, { s: Math.min(20, W / 62), w: i === 5 ? 700 : 400, c: i === 5 ? '#FFE7B0' : CREAM, a: clamp((bt - i * 600) / 600) }));
+    };
+  }
 
   const ESCENAS = {
     intro: [
@@ -4923,7 +5042,8 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
     ],
     caso1: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso1(k), c: '' })),
     caso2: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso2(k), c: '' })),
-    caso3: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso3(k), c: '' }))
+    caso3: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso3(k), c: '' })),
+    caso4: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso4(k), c: '' }))
   };
 
   /* ── Reproductor ── */
@@ -4958,7 +5078,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
   function moverCine(d) {
     if (!cine || !(A.modo === 'doc' || cine.preview)) return; const n = ESCENAS[cine.id].length, k = cine.k + d;
     if (k < 0) return;
-    if (cine.preview) { if (k >= n) { const sig = { caso1: 'caso2', caso2: 'caso3' }[cine.id]; if (sig) { cine.id = sig; cine.k = -1; verIntro(sig); } else cerrarCine(); return; } abrirCine(cine.id, k, true); return; }
+    if (cine.preview) { if (k >= n) { const sig = { caso1: 'caso2', caso2: 'caso3', caso3: 'caso4' }[cine.id]; if (sig) { cine.id = sig; cine.k = -1; verIntro(sig); } else cerrarCine(); return; } abrirCine(cine.id, k, true); return; }
     if (k >= n) { const sig = { intro: 'apertura' }[cine.id]; cerrarShow(); if (sig) lanzarAct(sig); return; }
     A.show.k = k; publicar(); abrirCine(cine.id, k, true);
   }
@@ -5012,7 +5132,9 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
       b6.onclick = () => verIntro('caso2');
       const b7 = el('button', 'ae-link', '▶ Caso 3 · Saturno, Neptuno y Rusia (vista previa)'); b7.type = 'button';
       b7.onclick = () => verIntro('caso3');
-      c.append(b1, b2, b3, b4, b5, b6, b7);
+      const b8 = el('button', 'ae-link', '▶ Caso 4 · El Efecto Júpiter (vista previa)'); b8.type = 'button';
+      b8.onclick = () => verIntro('caso4');
+      c.append(b1, b2, b3, b4, b5, b6, b7, b8);
     });
     const estudiante = () => pinta(c => {
       c.appendChild(el('div', 'ae-k', 'Entrar a la clase'));
