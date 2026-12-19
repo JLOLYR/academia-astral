@@ -21,3 +21,12 @@ if (location.pathname.indexOf('/sesiones/') >= 0) {
     }, 150);
   });
 }
+
+/* Aplicación instalable: el mismo manifiesto y la misma copia sin conexión del índice. */
+(function () {
+  if (location.pathname.indexOf('/sesiones/') < 0) return;
+  var h = document.head || document.documentElement;
+  [['manifest', '../manifest.webmanifest'], ['apple-touch-icon', '../icons/apple-touch-icon.png'], ['icon', '../icons/icon-192.png']].forEach(function (a) { var l = document.createElement('link'); l.rel = a[0]; l.href = a[1]; h.appendChild(l); });
+  var m = document.createElement('meta'); m.name = 'theme-color'; m.content = '#0B1530'; h.appendChild(m);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+})();
