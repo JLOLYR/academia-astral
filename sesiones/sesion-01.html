@@ -4875,7 +4875,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
           { y: '1917', n: 'Revolución', u: Date.UTC(1917, 7, 1), hl: ['Saturn', 'Neptune'], sg: 4, g: '♄ ♆ en Leo' },
           { y: '1953', n: 'Muerte de Stalin', u: Date.UTC(1953, 2, 5), hl: ['Saturn', 'Neptune'], sg: 6, g: '♄ ♆ en Libra' },
           { y: '1989', n: 'Cae el Muro de Berlín', u: Date.UTC(1989, 10, 9), hl: ['Saturn', 'Neptune'], sg: 9, g: '♄ ♆ en Capricornio' },
-          { y: '2026', n: 'Ciclo en 0° de Aries', u: Date.UTC(2026, 1, 20), hl: ['Saturn', 'Neptune'], sg: 0, g: '♄ ♆ en Aries' }
+          { y: '2026', n: 'Guerra y desgaste', u: Date.UTC(2026, 1, 20), hl: ['Saturn', 'Neptune'], sg: 0, g: '♄ ♆ en Aries' }
         ], 3, H * .17, H * .345);
         txt(x, 'Cielo de cada fecha con los planetas lentos y Marte. Posiciones calculadas con las efemérides del curso.', W / 2, H * .91, { s: 12, c: '#8A93B5', a: clamp((bt - 4000) / 800) });
         return;
@@ -4901,7 +4901,24 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
         panelTexto(x, W, H, 'El ciclo de 2026 comienza en 0° de Aries', '20 de febrero de 2026 · sobre la carta de 1917', [`Saturno y Neptuno se unen a ${f(tr.planets.Saturn.lon)}.`, 'Es la primera conjunción del ciclo en Aries desde 1703.', '', 'Aries, regido por Marte: el impulso,', 'la iniciativa y la confrontación.', 'Es también el comienzo del zodíaco.', '', 'En verde agua, el cielo de 2026 sobre la carta', 'de la conjunción de 1917.']);
         rueda2(x, W, H, nat, tr, { hl: ['tSaturn', 'tNeptune', 'nSaturn', 'nNeptune'] }); return;
       }
-      panelTexto(x, W, H, 'Una lectura hecha después de los hechos', 'Alcances del caso', ['Las mismas fechas tienen hitos en otros países:', 'en 1848, revoluciones en toda Europa; en 1989,', 'Tiananmén y el fin de los regímenes de Europa del Este.', 'Elegir un país y buscar sus hechos en esas fechas', 'facilita encontrar coincidencias.', 'El ciclo describe climas colectivos de construcción y', 'disolución de estructuras; su forma concreta', 'depende de la historia de cada sociedad.', 'Para 2026, la lectura queda abierta.']);
+      if (k === 5) {
+        txt(x, 'Rusia en 2026: el costo de la guerra', W / 2, H * .09, { s: Math.min(36, W / 30), w: 600 });
+        txt(x, 'El primer año del ciclo de Saturno y Neptuno en Aries, con la guerra en Ucrania en su quinto año', W / 2, H * .09 + 38, { s: Math.min(17, W / 76), c: LIGHT });
+        const CC = [
+          ['Las vidas', GL.Mars + '  Marte, regente de Aries', '#E8735A', '490.000', ['militares rusos muertos, como mínimo,', 'hasta septiembre de 2026.', '', 'En noviembre, unos 70.000 muertos', 'y heridos graves en un solo mes:', 'la cifra más alta de la guerra.']],
+          ['El Estado', GL.Saturn + '  Saturno, las estructuras', PCOLC.Saturn, '65 %', ['de los ingresos del presupuesto', 'se fue al gasto militar en el', 'primer trimestre de 2026.', '', 'El PIB cayó 0,2 % ese trimestre, y el', 'déficit de enero a abril superó al de todo 2025.']],
+          ['El petróleo', GL.Neptune + '  Neptuno, rige el petróleo', PCOLC.Neptune, '45 %', ['menos crudo procesado en sus', 'refinerías desde fines de octubre,', 'por los ataques con drones.', '', 'En junio hubo racionamiento de bencina:', 'la peor crisis de combustible desde la URSS.']]
+        ];
+        const cw = W * .28, gx = W * .04, X0 = (W - 3 * cw - 2 * gx) / 2, Y0 = H * .24, ch = H * .58;
+        CC.forEach(([tit, sub, col, big, L], i) => { const ap = ez(clamp((bt - 300 - i * 900) / 800)); if (ap <= 0) return; const X = X0 + i * (cw + gx);
+          x.save(); x.globalAlpha = ap; x.fillStyle = 'rgba(11,21,48,.8)'; x.strokeStyle = col; x.lineWidth = 1.6; x.fillRect(X, Y0, cw, ch); x.strokeRect(X, Y0, cw, ch); x.restore();
+          txt(x, tit, X + cw / 2, Y0 + 34, { s: Math.min(24, W / 52), w: 700, c: CREAM, a: ap }); txt(x, sub, X + cw / 2, Y0 + 62, { s: Math.min(14, W / 92), c: col, w: 600, a: ap });
+          glowAt(x, X + cw / 2, Y0 + 128, 60, 'rgba(255,214,120,.25)', ap); txt(x, big, X + cw / 2, Y0 + 128, { s: Math.min(54, W / 24), w: 700, c: '#FFE7B0', a: ap });
+          L.forEach((l, j) => txt(x, l, X + cw / 2, Y0 + 190 + j * 25, { s: Math.min(15.5, W / 84), c: CREAM, a: ap * clamp((bt - 700 - i * 900 - j * 120) / 500) })); });
+        txt(x, 'Fuentes: Meduza y Mediazona (sept. 2026); Bloomberg (dic. 2026); Ukrainska Pravda y Jamestown Foundation (2026); Reuters, AP y Atlantic Council (2026). Las cifras de bajas son estimaciones.', W / 2, H * .88, { s: 12, c: '#8A93B5', a: clamp((bt - 3500) / 800) });
+        return;
+      }
+      panelTexto(x, W, H, 'Una lectura hecha después de los hechos', 'Alcances del caso', ['Las mismas fechas tienen hitos en otros países:', 'en 1848, revoluciones en toda Europa; en 1989,', 'Tiananmén y el fin de los regímenes de Europa del Este.', 'Elegir un país y buscar sus hechos en esas fechas', 'facilita encontrar coincidencias.', 'El ciclo describe climas colectivos de construcción y', 'disolución de estructuras; su forma concreta', 'depende de la historia de cada sociedad.', 'En 2026, el ciclo coincide con el desgaste de Rusia', 'por la guerra en Ucrania.']);
       rueda2(x, W, H, nat, cartaCaso('caso3', 'tr'), { hl: ['tSaturn', 'tNeptune'] });
     };
   }
@@ -5049,7 +5066,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
     ],
     caso1: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso1(k), c: '' })),
     caso2: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso2(k), c: '' })),
-    caso3: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso3(k), c: '' })),
+    caso3: [0, 1, 2, 3, 4, 5, 6].map(k => ({ e: 0, d: caso3(k), c: '' })),
     caso4: [0, 1, 2, 3, 4, 5].map(k => ({ e: 0, d: caso4(k), c: '' }))
   };
 
