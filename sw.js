@@ -1,7 +1,7 @@
 /* Academia Astral: funcionamiento como aplicación y uso sin conexión.
    Las páginas se piden primero a internet (así siempre se ve la versión nueva);
    si no hay conexión, se usa la copia guardada. */
-const CACHE = 'academia-astral-v1';
+const CACHE = 'academia-astral-v2';
 const BASE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const SESIONES = Array.from({ length: 28 }, (_, i) => 'sesiones/sesion-' + String(i + 1).padStart(2, '0') + '.html');
 

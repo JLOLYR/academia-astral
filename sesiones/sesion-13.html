@@ -336,6 +336,35 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:44px}
 #aulaMas.mini{font-size:0;padding:0;width:34px;height:34px;min-height:34px;border-radius:50%}
 #aulaMas.mini::before{content:'▾';font-size:17px;line-height:32px}
 .ab-btn.ab-ix{display:inline-flex;align-items:center;text-decoration:none}
+/* ── Celular: panel plegable, aviso de giro y zoom ── */
+#panelAsa{display:none}
+@media (max-width:899px){
+  #panel{transition:opacity .6s var(--ease),transform .6s var(--ease),height .32s ease,max-height .32s ease}
+  #panelAsa{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;width:100%;padding:7px 0 2px;background:none;border:0;color:#C9A063;font:600 11px Montserrat,sans-serif;letter-spacing:.08em;cursor:pointer}
+  #panelAsa i{width:34px;height:4px;border-radius:3px;background:rgba(201,160,99,.6)}
+  #panel.mini{height:auto;max-height:none}
+  #panel.mini #panelBody{flex:none;overflow:hidden;padding:0 16px 0}
+  #panel.mini #kicker,#panel.mini #text{display:none}
+  #panel.mini #title{font-size:15.5px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  #panel.mini #nav{padding:6px 14px 8px}
+}
+@media (max-width:899px) and (min-width:560px) and (max-height:559px) and (min-aspect-ratio:5/4){ #panelAsa{display:none} #panel.mini #text,#panel.mini #kicker{display:block} }
+#giraAviso{position:fixed;left:50%;top:74px;transform:translateX(-50%);z-index:95;display:none;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:18px;white-space:nowrap;line-height:1.35;background:rgba(11,21,48,.94);border:1px solid rgba(201,160,99,.6);color:#F2E9D8;font:500 13px Montserrat,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100vw - 24px)}
+#giraAviso.on{display:flex}#giraAviso b{font-size:20px;color:#E7C98B;animation:giro 2s ease-in-out infinite}@keyframes giro{50%{transform:rotate(90deg)}}
+#giraAviso button{background:none;border:1px solid rgba(201,160,99,.5);color:#E7C98B;border-radius:999px;padding:5px 10px;font:600 12px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+#zoomRest{position:fixed;left:12px;top:64px;z-index:9;display:none;padding:6px 12px;border-radius:999px;background:rgba(11,21,48,.9);border:1px solid #C9A063;color:#FFE7B0;font:700 13px Montserrat,sans-serif}
+#zoomRest.on{display:block}
+/* Escenas en el celular horizontal: textos compactos abajo, la imagen libre */
+@media (max-height:500px) and (orientation:landscape){
+  html body #aulaCine .cn-k{display:none}
+  html body #aulaCine .cn-top{top:8px}
+  html body #aulaCine .cn-cap{left:10px;right:auto;bottom:8px;transform:none;width:calc(100vw - 250px);font-size:12.5px;line-height:1.35;padding:7px 12px;border-radius:12px;background:rgba(5,10,24,.8);text-align:left;cursor:pointer}
+  html body #aulaCine .cn-cap.min{width:auto;color:#E7C98B;font-weight:600}
+  html body #aulaCine .cn-nav{left:auto;right:10px;bottom:8px;gap:8px}
+  html body #aulaCine .cn-b{width:38px;height:38px;font-size:17px}
+  html body #aulaCine .cn-dots{display:none}
+}
+html body #aulaCine .cn-cap.min .cn-txt{display:none}
 
 /* Dinámicas en vivo */
 #aulaFull{position:fixed;inset:0;z-index:72;display:none;align-items:center;justify-content:center;padding:16px;background:radial-gradient(900px 700px at 50% 30%,#16244F,#050A18 75%);font-family:Montserrat,sans-serif;color:#F7F0D3}
@@ -3557,6 +3586,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
     }
     if (A.conn && A.conn.tipo === 'local' && A.modo !== 'solo') bar.appendChild(el('span', 'ab-mini', 'modo local'));
     if (A.modo === 'est' || A.modo === 'solo') for (const [tx, id] of [['▶ Ver la apertura', 'intro13'], ['▶ Ver el estudio de caso', 'caso15']]) { const b = el('button', 'ab-btn', tx); b.type = 'button'; b.onclick = () => verIntro(id); bar.appendChild(b); }
+    if ((A.modo === 'est' || A.modo === 'solo') && window.AULA_FULL && AULA_FULL.puede() && innerWidth < 900) { const fb = el('button', 'ab-btn', AULA_FULL.activa() ? '⛶ Salir de pantalla completa' : '⛶ Pantalla completa'); fb.type = 'button'; fb.onclick = () => { AULA_FULL.alternar(); setTimeout(pintarBarra, 400); }; bar.appendChild(fb); }
     if (window.AULA_INDICE && A.modo !== 'panel') { const ix = el('a', 'ab-btn ab-ix', '← Todas las sesiones'); ix.href = window.AULA_INDICE; bar.appendChild(ix); }
     plegarBarra(bar);
     if (A.updLectura) setTimeout(A.updLectura, 400);
@@ -3564,7 +3594,7 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
   /* En el celular, los botones del estudiante se pliegan en un menú pequeño para no tapar la imagen. */
   function plegarBarra(bar) {
     if (!(A.modo === 'est' || A.modo === 'solo')) return;
-    const mq = matchMedia('(max-width: 760px)');
+    const mq = matchMedia('(max-width: 760px), (max-height: 500px)');
     if (!A.plegInit) {
       A.plegInit = true;
       try { mq.addEventListener('change', () => { A.barAbierta = false; pintarBarra(); }); } catch (e) { }
@@ -4934,6 +4964,71 @@ XACT.sint58 = { title: '¿Cuánto sabe del método de lectura?', desc: 'Seis pre
     try { A.user = window.claude && window.claude.use ? await window.claude.use('user') : null; if (A.user) { A.uid = await A.user.id(); } } catch (e) { A.user = null; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+</script>
+<script>/* Celular: más espacio para la imagen sin perder nada.
+   1) Panel de texto plegable  2) Pantalla completa  3) Escenas en horizontal  4) Zoom con dos dedos */
+(function () {
+  const $ = s => document.querySelector(s);
+  const esCel = () => innerWidth < 900 && !(innerWidth >= 560 && innerHeight < 560 && innerWidth / innerHeight >= 1.25);
+  const avisar = () => { [0, 120, 260, 420].forEach(ms => setTimeout(() => dispatchEvent(new Event('resize')), ms)); };
+
+  /* 1. Panel plegable */
+  const panel = $('#panel'); if (!panel) return;
+  const asa = document.createElement('button'); asa.type = 'button'; asa.id = 'panelAsa'; asa.setAttribute('aria-label', 'Ocultar o mostrar el texto');
+  asa.innerHTML = '<i></i><span></span>'; panel.insertBefore(asa, panel.firstChild);
+  const plegar = (si) => { panel.classList.toggle('mini', !!si); asa.querySelector('span').textContent = si ? 'Leer el texto' : 'Ver la imagen completa'; asa.setAttribute('aria-expanded', si ? 'false' : 'true'); avisar(); };
+  plegar(false);
+  asa.addEventListener('click', e => { e.stopPropagation(); plegar(!panel.classList.contains('mini')); });
+  $('#title') && $('#title').addEventListener('click', () => { if (panel.classList.contains('mini')) plegar(false); });
+  let y0 = null;
+  panel.addEventListener('touchstart', e => { if (e.touches.length === 1) y0 = e.touches[0].clientY; }, { passive: true });
+  panel.addEventListener('touchend', e => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; const body = $('#panelBody');
+    if (dy > 60 && (!body || body.scrollTop <= 0)) plegar(true); else if (dy < -60 && panel.classList.contains('mini')) plegar(false); }, { passive: true });
+  // Cada paso nuevo abre el texto completo; al reproducir una animación, el texto se pliega solo.
+  const tit = $('#title'); if (tit) new MutationObserver(() => { if (panel.classList.contains('mini')) plegar(false); }).observe(tit, { childList: true, characterData: true, subtree: true });
+  panel.addEventListener('click', e => { const b = e.target.closest('#text button'); if (b && esCel() && /reproduc|▶|animar|girar/i.test(b.textContent)) setTimeout(() => plegar(true), 250); });
+
+  /* 2. Pantalla completa (se ofrece en el menú del estudiante) */
+  window.AULA_FULL = {
+    puede: () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen) && !matchMedia('(display-mode: standalone)').matches,
+    activa: () => !!(document.fullscreenElement || document.webkitFullscreenElement),
+    alternar: () => { const d = document, el = d.documentElement;
+      if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { const p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); p && p.catch && p.catch(() => { }); } }
+  };
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, avisar));
+
+  /* 3. Escenas cinematográficas: aviso para girar el celular, e intento de girar solo en pantalla completa */
+  const aviso = document.createElement('div'); aviso.id = 'giraAviso'; aviso.innerHTML = '<b>↻</b><span>Gire el celular<br>para ver la escena completa</span><button type="button">Seguir así</button>';
+  document.body.appendChild(aviso);
+  let descartado = false; aviso.querySelector('button').onclick = () => { descartado = true; aviso.classList.remove('on'); };
+  const revisar = () => { const c = $('#aulaCine'), on = c && c.classList.contains('on'), vert = innerHeight > innerWidth && innerWidth < 700;
+    aviso.classList.toggle('on', !!(on && vert && !descartado)); if (!on) descartado = false;
+    if (on && vert && window.AULA_FULL.activa() && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => { }); };
+  setInterval(revisar, 700); addEventListener('resize', revisar);
+
+
+  // En horizontal, tocar el texto de la escena lo oculta o lo muestra, para ver la imagen entera.
+  document.addEventListener('click', e => { const c = e.target.closest('#aulaCine .cn-cap'); if (!c || innerHeight > 500) return;
+    if (c.classList.toggle('min')) { c.dataset.txt = c.innerHTML; c.textContent = 'Ver el texto'; } else if (c.dataset.txt) { c.innerHTML = c.dataset.txt; } });
+  setInterval(() => { const c = document.querySelector('#aulaCine .cn-cap.min'); if (c && c.textContent !== 'Ver el texto') { c.classList.remove('min'); } }, 500);
+
+  /* 4. Zoom con dos dedos sobre la imagen; doble toque o el botón «1:1» lo restablece */
+  const stage = $('#stage'); if (!stage) return;
+  let z = 1, tx = 0, ty = 0, pin = null, pinza = false;
+  const rest = document.createElement('button'); rest.type = 'button'; rest.id = 'zoomRest'; rest.textContent = '1:1'; rest.setAttribute('aria-label', 'Restablecer el zoom'); document.body.appendChild(rest);
+  const aplicar = () => { stage.style.transformOrigin = '0 0'; stage.style.transform = z > 1.01 ? `translate(${tx}px,${ty}px) scale(${z})` : ''; rest.classList.toggle('on', z > 1.01); };
+  const reset = () => { z = 1; tx = ty = 0; aplicar(); };
+  rest.onclick = reset;
+  const d2 = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), m2 = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
+  document.addEventListener('touchstart', e => { if (e.touches.length === 2 && !e.target.closest('#panel,#aulaBar,.aula-sheet,#aulaCine,#aulaEntry')) { pin = { d: d2(e.touches), m: m2(e.touches), z, tx, ty }; pinza = true; } else if (e.touches.length === 1) pinza = false; }, { passive: true, capture: true });
+  document.addEventListener('touchmove', e => { if (!pin || e.touches.length !== 2) return; e.preventDefault();
+    const nz = Math.max(1, Math.min(4, pin.z * d2(e.touches) / pin.d)), [mx, my] = m2(e.touches);
+    tx = mx - (pin.m[0] - pin.tx) * nz / pin.z; ty = my - (pin.m[1] - pin.ty) * nz / pin.z; z = nz; if (z <= 1.01) tx = ty = 0; aplicar(); }, { passive: false, capture: true });
+  document.addEventListener('touchend', e => { if (e.touches.length < 2) pin = null; }, { passive: true, capture: true });
+  let ult = 0; stage.addEventListener('touchend', e => { if (z <= 1.01 || pinza || e.changedTouches.length !== 1) return; const n = Date.now(); if (n - ult < 300) reset(); ult = n; }, { passive: true });
+  if (tit) new MutationObserver(reset).observe(tit, { childList: true, characterData: true, subtree: true });
 })();
 </script>
 </body>
